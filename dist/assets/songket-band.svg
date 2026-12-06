@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 48">
+  <title>Songket-inspired geometric border</title>
+  <path fill="#641c2d" d="M0 0h160v48H0z"/>
+  <g fill="none" stroke="#c7a361" stroke-width="1">
+    <path d="M0 4h160M0 44h160M0 9h160M0 39h160"/>
+    <path d="m0 24 20-13 20 13-20 13zm40 0 20-13 20 13-20 13zm40 0 20-13 20 13-20 13zm40 0 20-13 20 13-20 13z"/>
+    <path d="m12 24 8-6 8 6-8 6zm40 0 8-6 8 6-8 6zm40 0 8-6 8 6-8 6zm40 0 8-6 8 6-8 6z"/>
+  </g>
+  <g fill="#e1c58b"><circle cx="20" cy="24" r="1.7"/><circle cx="60" cy="24" r="1.7"/><circle cx="100" cy="24" r="1.7"/><circle cx="140" cy="24" r="1.7"/></g>
+</svg>

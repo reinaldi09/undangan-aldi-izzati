@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 260" fill="none">
+  <title>Jembatan Ampera, Palembang</title>
+  <g stroke="#aa873c" stroke-width="2" stroke-linecap="round">
+    <path d="M45 223h130m30 0h165m35 0h115m30 0h165M90 238h200m30 0h130m30 0h175M235 252h110m30 0h150" opacity=".6"/>
+  </g>
+  <g fill="#641c2d" stroke="#aa873c" stroke-width="2">
+    <path d="M225 38h20v157h-20zM280 38h20v157h-20zM460 38h20v157h-20zM515 38h20v157h-20z"/>
+    <path d="M220 30h85v22h-85zM455 30h85v22h-85zM218 195h90v13h-90zM453 195h90v13h-90z"/>
+    <path d="M245 75h35v9h-35zM480 75h35v9h-35zM245 126h35v9h-35zM480 126h35v9h-35z"/>
+    <path d="M28 171h704v15H28zM54 186h12v25H54zM164 186h12v25h-12zM584 186h12v25h-12zM694 186h12v25h-12z"/>
+  </g>
+  <g stroke="#987229" stroke-width="2">
+    <path d="M300 147h160M300 169l27-22 27 22 26-22 26 22 27-22 27 22M28 158h197M535 158h197M28 171l25-13 25 13 25-13 25 13 25-13 25 13 25-13 22 13M535 171l25-13 25 13 25-13 25 13 25-13 25 13 25-13 22 13"/>
+    <path d="M298 52v95m6-95v95M456 52v95m6-95v95M230 52v119m6-119v119M524 52v119m6-119v119" opacity=".65"/>
+  </g>
+  <g fill="#d5b66d"><path d="m262 57 5 5-5 5-5-5zm235 0 5 5-5 5-5-5z"/></g>
+</svg>
