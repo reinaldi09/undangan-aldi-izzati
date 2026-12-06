@@ -1,0 +1,18 @@
+{
+  "name": "undangan-aldi-izzati",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Static Palembang maroon & songket gold wedding invitation for Aldi & Izzati",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "start": "node scripts/serve.mjs",
+    "test": "npm run security:check && npm run test:unit",
+    "test:unit": "node tests/music.test.mjs",
+    "test:e2e": "node tests/browser.e2e.mjs",
+    "security:check": "node scripts/security-check.mjs",
+    "verify": "npm run security:check && npm run test:unit && npm run test:e2e"
+  }
+}

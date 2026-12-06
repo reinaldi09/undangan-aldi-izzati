@@ -1,8 +1,7 @@
-(() => {
-  const config = window.WEDDING || {};
-  const button = document.querySelector('#music-toggle');
-  const audio = document.querySelector('#music');
-  const credit = document.querySelector('#music-credit');
+export function initMusicController(config = {}, doc = document, win = window) {
+  const button = doc.querySelector('#music-toggle');
+  const audio = doc.querySelector('#music');
+  const credit = doc.querySelector('#music-credit');
   const src = config.musicUrl || '';
   const configured = Boolean(src);
   let wanted = false;
@@ -10,11 +9,12 @@
   if (credit && config.musicCredit) {
     credit.textContent = `♪ ${config.musicCredit}`;
   }
-  if (configured) {
+  if (configured && audio) {
     audio.src = src;
   }
 
   function render(playing) {
+    if (!button) return;
     button.setAttribute('aria-pressed', String(playing));
     button.setAttribute('aria-label', playing ? 'Matikan musik' : 'Nyalakan musik');
     button.title = playing
@@ -25,12 +25,12 @@
 
   function stop() {
     wanted = false;
-    audio.pause();
+    if (audio) audio.pause();
     render(false);
   }
 
   function start() {
-    if (!configured) return;
+    if (!configured || !audio || !button) return;
     button.hidden = false;
     wanted = true;
     const playPromise = audio.play();
@@ -53,28 +53,35 @@
     }
   }
 
-  audio.addEventListener('playing', () => {
-    if (!wanted) {
-      audio.pause();
-      return;
-    }
-    render(true);
-  });
-  audio.addEventListener('pause', () => render(false));
-  audio.addEventListener('error', () => {
-    wanted = false;
-    render(false);
-  });
+  if (audio) {
+    audio.addEventListener('playing', () => {
+      if (!wanted) {
+        audio.pause();
+        return;
+      }
+      render(true);
+    });
+    audio.addEventListener('pause', () => render(false));
+    audio.addEventListener('error', () => {
+      wanted = false;
+      render(false);
+    });
+  }
 
-  button.onclick = () => {
-    if (wanted || button.getAttribute('aria-pressed') === 'true') stop();
-    else start();
-  };
-  document.addEventListener('visibilitychange', () => {
-    if (document.hidden) stop();
-  });
-  window.addEventListener('pagehide', stop);
+  if (button) {
+    button.onclick = () => {
+      if (wanted || button.getAttribute('aria-pressed') === 'true') stop();
+      else start();
+    };
+  }
 
-  window.invitationMusic = { start, stop };
+  doc.addEventListener('visibilitychange', () => {
+    if (doc.hidden) stop();
+  });
+  win.addEventListener('pagehide', stop);
+
+  const controller = { start, stop };
+  win.invitationMusic = controller;
   render(false);
-})();
+  return controller;
+}

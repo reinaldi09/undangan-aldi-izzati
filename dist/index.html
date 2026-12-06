@@ -11,7 +11,7 @@
   <meta property="og:description" content="Sabtu, 23 Januari 2027 — Akad Nikah & Resepsi Pernikahan Ahmad Reinaldi Akbar, S.T. & Izzati Adha Pratitis, S.Kep., Ns., M.Kep.">
   <title>Aldi & Izzati • Undangan Pernikahan</title>
   <link rel="icon" type="image/svg+xml" href="assets/tanjak.svg">
-  <link rel="stylesheet" href="style.css?v=20261206">
+  <link rel="stylesheet" href="css/main.css?v=20261206c">
 </head>
 <body>
 <svg class="svg-defs" aria-hidden="true" focusable="false">
@@ -41,7 +41,7 @@
       <div class="rule" aria-hidden="true"><svg class="tanjak-svg tanjak-rule" viewBox="0 0 120 92"><use href="#tanjak-mark"/></svg></div>
       <p>Kepada Yth.<br>Bapak/Ibu/Saudara/i</p>
       <strong id="guest">Nama Tamu</strong>
-      <button id="open">✉ &nbsp; Buka Undangan</button>
+      <button id="open" type="button">✉ &nbsp; Buka Undangan</button>
       <p class="small cover-note">Dengan bahagia, kami mengundang Anda<br>menjadi bagian dari hari istimewa kami.</p>
     </div>
   </section>
@@ -81,13 +81,13 @@
         <p class="reveal">Dengan memohon rahmat dan ridha Allah SWT, kami mengundang Bapak/Ibu/Saudara/i untuk hadir dalam pernikahan kami.</p>
         <div class="portrait-scene reveal"><div class="portrait"><span class="person person-aldi" role="img" aria-label="Ilustrasi tanpa wajah Aldi mengenakan beskap krem, songket marun, dan tanjak Palembang"><img src="assets/groom-palembang.png" alt="" loading="lazy" width="336" height="1040"></span></div></div>
         <h2 id="groom" class="reveal">Ahmad Reinaldi Akbar, S.T.</h2>
-        <a id="groom-ig" class="ig-link reveal" href="https://www.instagram.com/reinaldiakbaar/" target="_blank" rel="noopener" aria-label="Instagram Ahmad Reinaldi Akbar"><svg class="ig-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-instagram"/></svg><span>reinaldiakbaar</span></a>
+        <a id="groom-ig" class="ig-link reveal" href="https://www.instagram.com/reinaldiakbaar/" target="_blank" rel="noopener noreferrer" aria-label="Instagram Ahmad Reinaldi Akbar"><svg class="ig-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-instagram"/></svg><span>reinaldiakbaar</span></a>
         <p id="groom-family" class="reveal preserve-lines"></p>
         <p id="groom-address" class="couple-address reveal preserve-lines"></p>
         <span class="amp reveal">&</span>
         <div class="portrait-scene reveal"><div class="portrait"><span class="person person-izza" role="img" aria-label="Ilustrasi tanpa wajah Izzati mengenakan kebaya songket marun emas dan mahkota Aesan Gede Palembang"><img src="assets/bride-palembang.png" alt="" loading="lazy" width="420" height="1040"></span></div></div>
         <h2 id="bride" class="reveal">Izzati Adha Pratitis, S.Kep., Ns., M.Kep.</h2>
-        <a id="bride-ig" class="ig-link reveal" href="https://www.instagram.com/zadhra16/" target="_blank" rel="noopener" aria-label="Instagram Izzati Adha Pratitis"><svg class="ig-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-instagram"/></svg><span>zadhra16</span></a>
+        <a id="bride-ig" class="ig-link reveal" href="https://www.instagram.com/zadhra16/" target="_blank" rel="noopener noreferrer" aria-label="Instagram Izzati Adha Pratitis"><svg class="ig-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-instagram"/></svg><span>zadhra16</span></a>
         <p id="bride-family" class="reveal preserve-lines"></p>
         <p id="bride-address" class="couple-address reveal preserve-lines"></p>
       </div>
@@ -133,7 +133,7 @@
             <div class="cd-box"><span id="cd-minutes">0</span><small>Menit</small></div>
             <div class="cd-box"><span id="cd-seconds">0</span><small>Detik</small></div>
           </div>
-          <button class="save-date-btn" id="calendar">Save The Date</button>
+          <button class="save-date-btn" id="calendar" type="button">Save The Date</button>
         </div>
       </div>
     </section>
@@ -144,7 +144,7 @@
         <div class="map-frame reveal"><iframe id="map-embed" title="Peta lokasi acara pernikahan" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div>
         <h3 class="reveal" data-venue></h3><p class="reveal preserve-lines" data-address></p>
         <p class="small reveal">Peta memerlukan koneksi internet.</p>
-        <a class="button reveal" id="map" target="_blank" rel="noopener">⌖ &nbsp; Petunjuk Lokasi</a>
+        <a class="button reveal" id="map" target="_blank" rel="noopener noreferrer">⌖ &nbsp; Petunjuk Lokasi</a>
       </div>
     </section>
     <section id="rsvp-section" class="panel">
@@ -154,6 +154,7 @@
         <h2 class="reveal">Konfirmasi Kedatangan</h2>
         <p class="reveal">Mohon kesediaan Bapak/Ibu/Saudara/i untuk mengonfirmasi kehadiran guna membantu kami mempersiapkan acara dengan sebaik-baiknya.</p>
         <form id="rsvp-form" class="form-card reveal">
+          <input class="hp-field" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
           <label>Nama Lengkap<input name="name" required maxlength="80" autocomplete="name" placeholder="Nama lengkap Anda"></label>
           <label>Status Kehadiran<select name="attendance" required>
             <option value="">Pilih status kehadiran</option>
@@ -190,6 +191,7 @@
         <h2 class="reveal">Ucapan &amp; Doa</h2>
         <p class="reveal">Semoga Allah memberkahi perjalanan kami dan menyatukan kami dalam kebaikan. Kirimkan ucapan dan doa terbaik Anda secara langsung tanpa perlu login.</p>
         <form id="wish-form" class="form-card reveal">
+          <input class="hp-field" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
           <label>Nama<input name="name" required maxlength="80" autocomplete="name" placeholder="Nama Anda"></label>
           <label>Ucapan &amp; Doa<textarea name="message" required maxlength="600" rows="3" placeholder="Tulis doa dan ucapan untuk Aldi &amp; Izzati"></textarea></label>
           <button type="submit" id="wish-submit">Kirim Ucapan &amp; Doa</button>
@@ -210,7 +212,7 @@
         <div class="gift-scene reveal" aria-hidden="true"><div class="gift-box"><span class="gift-front"></span><span class="gift-side"></span><span class="gift-top"></span><span class="gift-bow">∞</span></div></div>
         <p class="eyebrow reveal"><svg class="tanjak-svg tanjak-eyebrow" viewBox="0 0 120 92" aria-hidden="true"><use href="#tanjak-mark"/></svg> TANDA KASIH <svg class="tanjak-svg tanjak-eyebrow" viewBox="0 0 120 92" aria-hidden="true"><use href="#tanjak-mark"/></svg></p><h2 class="reveal">Wedding Gift</h2>
         <p class="reveal">Doa restu Anda merupakan hadiah terindah bagi kami. Jika ingin berbagi tanda kasih, informasi hadiah dapat dilihat di bawah ini.</p>
-        <button id="gift-toggle" class="reveal" aria-expanded="false" aria-controls="gift-details">♡ &nbsp; Lihat Tanda Kasih</button>
+        <button id="gift-toggle" class="reveal" type="button" aria-expanded="false" aria-controls="gift-details">♡ &nbsp; Lihat Tanda Kasih</button>
         <div id="gift-details" hidden><div id="bank-list"></div><p id="gift-address" class="preserve-lines"></p></div>
         <p id="gift-status" class="small" role="status"></p>
       </div>
@@ -231,9 +233,10 @@
       </div>
     </section>
   </div>
-  <div class="floating-controls"><button id="motion-toggle" aria-label="Jeda animasi" aria-pressed="true" title="Jeda animasi">✧</button><button id="music-toggle" hidden aria-label="Nyalakan musik" aria-pressed="false" title="Nyalakan musik"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 4 6 8H3v8h3l5 4Z"/><path class="speaker-waves" d="M15 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/><path class="speaker-off" d="m16 9 5 6m0-6-5 6"/></svg></button></div>
+  <div class="floating-controls"><button id="motion-toggle" type="button" aria-label="Jeda animasi" aria-pressed="true" title="Jeda animasi">✧</button><button id="music-toggle" type="button" hidden aria-label="Nyalakan musik" aria-pressed="false" title="Nyalakan musik"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 4 6 8H3v8h3l5 4Z"/><path class="speaker-waves" d="M15 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/><path class="speaker-off" d="m16 9 5 6m0-6-5 6"/></svg></button></div>
   <audio id="music" loop preload="metadata"></audio>
 </main>
-<script src="config.js?v=20261206"></script><script src="music.js?v=20261206"></script><script src="app.js?v=20261206"></script>
+<script src="config.js?v=20261206c"></script>
+<script type="module" src="js/app.js?v=20261206c"></script>
 </body>
 </html>

@@ -1,10 +1,7 @@
-import fs from 'node:fs';
-import vm from 'node:vm';
 import assert from 'node:assert/strict';
+import { initMusicController } from '../dist/js/music.js';
 
-const code = fs.readFileSync(new URL('./dist/music.js', import.meta.url), 'utf8');
-
-function fixture({ playReject = false } = {}) {
+function createFixture({ playReject = false } = {}) {
   const nodes = new Map();
   function element(id = '') {
     const attrs = new Map();
@@ -29,7 +26,10 @@ function fixture({ playReject = false } = {}) {
       setAttribute(k, v) { attrs.set(k, v); },
       getAttribute(k) { return attrs.get(k); },
       addEventListener(k, fn) { listeners[k] = fn; },
-      pause() { this.pauses++; if (listeners.pause) listeners.pause(); },
+      pause() {
+        this.pauses++;
+        if (listeners.pause) listeners.pause();
+      },
       play() {
         this.plays++;
         if (playReject) return Promise.reject(new Error('Autoplay blocked'));
@@ -38,37 +38,31 @@ function fixture({ playReject = false } = {}) {
       },
     };
   }
-  ['music-toggle', 'music', 'music-credit'].forEach(id => nodes.set('#' + id, element(id)));
+
+  ['music-toggle', 'music', 'music-credit'].forEach(id => nodes.set(`#${id}`, element(id)));
   const doc = {
     hidden: false,
     listeners: {},
-    querySelector: s => nodes.get(s) || null,
+    querySelector: selector => nodes.get(selector) || null,
     addEventListener(k, fn) { this.listeners[k] = fn; },
   };
-  const context = {
-    document: doc,
-    addEventListener(k, fn) { this['on_' + k] = fn; },
-    WEDDING: {
-      musicUrl: 'assets/music.mp3',
-      musicTitle: 'Wedding Nasheed — Muhammad Al Muqit',
-      musicCredit: 'Wedding Nasheed — Muhammad Al Muqit (Credit: Laa)',
-    },
+  const win = {
+    listeners: {},
+    addEventListener(k, fn) { this.listeners[k] = fn; },
   };
-  context.window = context;
-  vm.createContext(context);
-  vm.runInContext(code, context);
-  return {
-    nodes,
-    doc,
-    context,
-    start: context.invitationMusic.start,
-    stop: context.invitationMusic.stop,
+  const config = {
+    musicUrl: 'assets/music.mp3',
+    musicTitle: 'Wedding Nasheed — Muhammad Al Muqit',
+    musicCredit: 'Wedding Nasheed — Muhammad Al Muqit (Credit: Laa)',
   };
+
+  const controller = initMusicController(config, doc, win);
+  return { nodes, doc, win, controller };
 }
 
-// 1. Embedded MP3 configuration, credit display, play/pause toggle, and tab auto-pause.
+// 1. Embedded MP3 configuration, credit display, toggle, and tab auto-pause.
 {
-  const f = fixture();
+  const f = createFixture();
   const audio = f.nodes.get('#music');
   const toggle = f.nodes.get('#music-toggle');
   const credit = f.nodes.get('#music-credit');
@@ -77,7 +71,7 @@ function fixture({ playReject = false } = {}) {
   assert.match(credit.textContent, /Muhammad Al Muqit/);
   assert.match(credit.textContent, /Laa/);
 
-  f.start();
+  f.controller.start();
   assert.equal(toggle.hidden, false);
   assert.equal(audio.plays, 1);
   assert.equal(toggle.getAttribute('aria-pressed'), 'true');
@@ -98,12 +92,12 @@ function fixture({ playReject = false } = {}) {
 
 // 2. Graceful handling when browser blocks autoplay.
 {
-  const f = fixture({ playReject: true });
-  f.start();
+  const f = createFixture({ playReject: true });
+  f.controller.start();
   await Promise.resolve();
   const toggle = f.nodes.get('#music-toggle');
   assert.equal(toggle.hidden, false);
   assert.equal(toggle.getAttribute('aria-pressed'), 'false');
 }
 
-console.log('PASS: embedded local audio playback, music credit, speaker toggle, tab auto-pause, and autoplay fallback.');
+console.log('PASS tests/music.test.mjs — embedded audio, credit, toggle, tab auto-pause, and autoplay fallback.');

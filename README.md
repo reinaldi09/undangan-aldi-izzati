@@ -1,56 +1,72 @@
 # Aldi & Izzati — Undangan Pernikahan Palembang
 
-Undangan pernikahan digital statis bernuansa merah marun dan emas songket Palembang untuk **Ahmad Reinaldi Akbar, S.T. (Aldi)** & **Izzati Adha Pratitis, S.Kep., Ns., M.Kep. (Izzati)** — **Sabtu, 23 Januari 2027**.
+Undangan pernikahan digital statis bernuansa merah marun dan songket emas Palembang untuk **Ahmad Reinaldi Akbar, S.T. (Aldi)** & **Izzati Adha Pratitis, S.Kep., Ns., M.Kep. (Izzati)** — **Sabtu, 23 Januari 2027**.
 
-Tidak memerlukan build step maupun instalasi package tambahan. Seluruh berkas produksi berada di dalam folder `dist/`.
+- **Live Production (Cloudflare Pages)**: **https://invitation-aldi-izza.gragih.my.id/**
+- **Repository**: https://github.com/reinaldi09/undangan-aldi-izzati
 
-## Fitur Utama
+---
 
-- **Tanjak Songket Palembang 1 Warna** (`dist/assets/tanjak.svg`) menggantikan seluruh simbol ornamen & favicon.
-- **Ilustrasi Pasangan Adat Palembang Beranimasi** (`groom-palembang.png` & `bride-palembang.png`).
-- **Our Love Story** (`#story`) dengan 4 bab timeline kisah perjalanan Aldi & Izzati.
-- **Rangkaian Acara Terpadu (`#event`)**: Akad Nikah & Resepsi Pernikahan dalam 1 halaman dengan **Countdown Mundur Live** (`Hari`, `Jam`, `Menit`, `Detik`) dan tombol **Save The Date** (`.ics`).
-- **Musik Tersemat Langsung** (`dist/assets/music.mp3` — *Wedding Nasheed — Muhammad Al Muqit*, kredit: *Laa*) tanpa iframe atau pop-up YouTube.
-- **Konfirmasi Kehadiran (RSVP)** (`#rsvp-section`) & **Ucapan & Doa Live Tanpa Login** (`#wishes`) terhubung langsung ke Google Spreadsheet Anda.
-- **Nama Tamu Otomatis dari Spreadsheet** mendukung `?to=Nama%20Tamu` maupun kode singkat `?id=001`.
+## Struktur Proyek
 
-## Menjalankan Secara Lokal
+```text
+maroon-invitation/
+├── .github/workflows/
+│   ├── ci.yml                              # CI otomatis: security check & unit tests
+│   └── deploy.yml                          # Workflow GitHub Pages (opsional)
+├── backend/
+│   └── google-apps-script.gs               # Backend Google Sheets (RSVP, Ucapan Live, Daftar Tamu)
+├── dist/                                   # Root deploy statis (Cloudflare Pages / GitHub Pages / Vercel / Netlify)
+│   ├── _headers                            # HTTP security headers (strict CSP, HSTS) & edge caching
+│   ├── index.html                          # Markup semantik halaman undangan
+│   ├── config.js                           # Konfigurasi tunggal data mempelai, acara, cerita, dan API URL
+│   ├── css/main.css                        # Stylesheet terstruktur dengan token warna & animasi
+│   ├── js/                                 # Modul ES terpisah per fitur (zero global pollution)
+│   │   ├── app.js                          # Entry point & orkestrator inisialisasi
+│   │   ├── dom.js                          # Helper DOM aman (tanpa innerHTML) & validator URL
+│   │   ├── guest.js                        # Resolusi nama tamu otomatis (?to=, ?id=, CSV)
+│   │   ├── story.js                        # Renderer timeline Our Love Story
+│   │   ├── countdown.js                    # Hitung mundur live & export kalender (.ics)
+│   │   ├── motion.js                       # Parallax, reveal, dan animasi bunga merah
+│   │   ├── music.js                        # Kontroler audio HTML5 tersemat (tanpa YouTube)
+│   │   ├── rsvp.js                         # Form Konfirmasi Kehadiran (RSVP) + honeypot
+│   │   ├── wishes.js                       # Papan Ucapan & Doa live tanpa login
+│   │   └── gift.js                         # Accordion Wedding Gift & salin rekening
+│   └── assets/                             # Aset produksi aktif (Tanjak SVG, Ampera PNG, karakter faceless, MP3)
+├── docs/
+│   ├── ASSETS.md                           # Inventaris & kredit aset visual/audio
+│   ├── PANDUAN_DEPLOY_DAN_SPREADSHEET.md   # Panduan publish, sambung Sheets & template WA Blast
+│   └── SECURITY_AUDIT.md                   # Laporan audit keamanan & hardening
+├── scripts/
+│   ├── serve.mjs                           # Server preview lokal ter-hardening
+│   └── security-check.mjs                  # Static security & hygiene scanner
+├── spreadsheet/
+│   └── daftar-tamu-template.csv            # Template CSV Google Sheets dengan rumus HYPERLINK WA
+├── tests/
+│   ├── music.test.mjs                      # Unit test modul audio
+│   └── browser.e2e.mjs                     # End-to-end QA headless Chrome (320px–1024px + CSP)
+├── package.json                            # Perintah standar npm
+├── netlify.toml / vercel.json              # Konfigurasi alternatif static host
+└── Start invitation.cmd                    # Shortcut preview cepat di Windows
+```
 
-1. Pastikan Node.js terpasang.
-2. Jalankan `node serve.mjs` (atau klik ganda `Start invitation.cmd` di Windows).
-3. Buka **http://localhost:5173** di browser.
+---
 
-## Menghubungkan ke Google Spreadsheet (Ucapan Live, RSVP & Daftar Tamu Otomatis)
+## Perintah Pengembangan & Verifikasi
 
-Agar **Ucapan & Doa** tampil langsung untuk semua tamu tanpa login, **Konfirmasi Kedatangan** otomatis masuk ke Spreadsheet, dan link pendek `?id=` aktif:
+```bash
+npm start            # Jalankan preview lokal di http://127.0.0.1:5173
+npm run security:check  # Audit otomatis secret, XSS sinks, headers, dan guard Apps Script
+npm run test:unit    # Jalankan unit test modul musik
+npm run test:e2e     # Jalankan E2E browser Chrome (DOM, animasi, responsivitas, 0 CSP/JS error)
+npm run verify       # Jalankan seluruh rangkaian security + unit + E2E
+```
 
-1. Buka Google Spreadsheet Anda (*Daftar Undangan Pernikahan*).
-2. Klik menu **Extensions → Apps Script**.
-3. Tempel seluruh isi file `backend/google-apps-script.gs`, ubah `BASE_URL` jika memakai domain khusus, lalu klik **Save**.
-4. Pilih fungsi `setupInvitationSheets` di toolbar atas dan klik **Run** sekali (akan membuat tab `Daftar Tamu`, `Konfirmasi Kehadiran`, dan `Ucapan` secara otomatis).
-5. Klik **Deploy → New deployment → Type: Web app**:
-   - **Execute as**: `Me`
-   - **Who has access**: `Anyone`
-   Salin Web App URL (`https://script.google.com/macros/s/.../exec`).
-6. Tempel URL tersebut ke field `apiUrl` di `dist/config.js`, lalu commit & push.
+## Dokumentasi Lengkap
 
-> Anda juga dapat mengimpor `spreadsheet/daftar-tamu-template.csv` untuk rumus generator link otomatis (`?to=`, `?id=`) dan tombol kirim WhatsApp (`wa.me`).
-
-## Deployment
-
-Website sudah aktif 24/7 di **Cloudflare Pages** dengan custom domain:
-- **https://invitation-aldi-izza.gragih.my.id/** (auto-deploy dari branch `main`, folder `dist/`)
-
-Folder `dist/` juga kompatibel langsung dengan static hosting lain tanpa credential terekspose:
-
-- **GitHub Pages**: Workflow otomatis tersedia di `.github/workflows/deploy.yml` (aktifkan Pages dengan sumber **GitHub Actions** di Settings → Pages).
-- **Vercel**: Konfigurasi `vercel.json` sudah mengarah ke `outputDirectory: "dist"`.
-- **Netlify**: Konfigurasi `netlify.toml` sudah mengarah ke `publish = "dist"`.
-
-## Verifikasi
-
-- `node verify-music.mjs` — menguji pemutar audio tersemat lokal (`assets/music.mp3`) dan kredit lagu.
-- `node verify-browser.mjs` — menjalankan pengujian headless Chrome (viewport `320px–1024px`, Love Story, merged Akad+Resepsi+Countdown, RSVP, Ucapan live, audio tersemat, animasi karakter, dan 0 error runtime).
+- **Deploy, Spreadsheet & WA Blast**: [docs/PANDUAN_DEPLOY_DAN_SPREADSHEET.md](docs/PANDUAN_DEPLOY_DAN_SPREADSHEET.md)
+- **Audit Keamanan**: [docs/SECURITY_AUDIT.md](docs/SECURITY_AUDIT.md)
+- **Kredit Aset**: [docs/ASSETS.md](docs/ASSETS.md)
 
 ---
 
