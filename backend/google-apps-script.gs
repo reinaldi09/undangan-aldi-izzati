@@ -44,11 +44,18 @@ function setupInvitationSheets() {
     guestSheet.appendRow(['001', 'Bapak/Ibu Contoh Tamu', '6281234567890', '', '', '', '']);
   }
 
+  const locale = String(ss.getSpreadsheetLocale() || 'en_US').toLowerCase();
+  const sep = /^(id|de|fr|es|it|nl|pt|ru|pl|tr|vi|cs|da|fi|hu|nb|no|ro|sk|sv|uk|el)/.test(locale) ? ';' : ',';
+
+  // Format kolom Kode & No WA sebagai teks agar angka 0 di depan tidak terpotong
+  guestSheet.getRange('A2:A300').setNumberFormat('@');
+  guestSheet.getRange('C2:C300').setNumberFormat('@');
+
   const maxRows = 300;
   const formulas = [];
   for (let row = 2; row <= maxRows; row++) {
     const waFormula =
-      `=IF(B${row}="","","Kepada Yth."&CHAR(10)&"Bapak/Ibu/Saudara/i"&CHAR(10)&B${row}&CHAR(10)&"di tempat"&CHAR(10)&CHAR(10)&` +
+      `=IF(B${row}=""${sep}""${sep}"Kepada Yth."&CHAR(10)&"Bapak/Ibu/Saudara/i"&CHAR(10)&B${row}&CHAR(10)&"di tempat"&CHAR(10)&CHAR(10)&` +
       `"السَّلاَمُ عَلَيْكُمْ وَرَحْمَةُ اللهِ وَبَرَكَاتُهُ"&CHAR(10)&` +
       `"Tanpa Mengurangi Rasa Hormat. Kami Bermaksud Mengundang Bapak/Ibu/Saudara/i, untuk menghadiri Acara Pernikahan Kami"&CHAR(10)&CHAR(10)&` +
       `"Info lebih lengkap klik link dibawah ini"&CHAR(10)&D${row}&CHAR(10)&CHAR(10)&` +
@@ -56,10 +63,10 @@ function setupInvitationSheets() {
       `"وَ السَّلاَمُ عَلَيْكُمْ وَرَحْمَةُ اللهِ وَبَرَكَاتُهُ"&CHAR(10)&CHAR(10)&` +
       `"Kami yang berbahagia"&CHAR(10)&"Aldi dan Izzati")`;
     formulas.push([
-      `=IF(B${row}="","","${BASE_URL}?to="&ENCODEURL(B${row}))`,
-      `=IF(A${row}="","","${BASE_URL}?id="&ENCODEURL(A${row}))`,
+      `=IF(B${row}=""${sep}""${sep}"${BASE_URL}?to="&ENCODEURL(B${row}))`,
+      `=IF(A${row}=""${sep}""${sep}"${BASE_URL}?id="&ENCODEURL(A${row}))`,
       waFormula,
-      `=IF(OR(C${row}="",F${row}=""),"","https://wa.me/"&REGEXREPLACE(TO_TEXT(C${row}),"[^0-9]","")&"?text="&ENCODEURL(F${row}))`,
+      `=IF(OR(C${row}=""${sep}F${row}="")${sep}""${sep}"https://wa.me/"&REGEXREPLACE(TO_TEXT(C${row})${sep}"[^0-9]"${sep}"")&"?text="&ENCODEURL(F${row}))`,
     ]);
   }
   guestSheet.getRange(2, 4, formulas.length, 4).setFormulas(formulas);
