@@ -61,7 +61,7 @@ window.WEDDING = {
   // Google Apps Script Web App URL connected to your Google Spreadsheet
   // (powers live Ucapan & Doa, Konfirmasi Kehadiran / RSVP, and ?id= guest lookup without login).
   // Deploy backend/google-apps-script.gs inside your spreadsheet and paste the Web App URL here.
-  apiUrl: '',
+  apiUrl: 'https://script.google.com/macros/s/AKfycbz-at3O5AdTLc7FJkUdQmQSowqoD_OxQmx5ueMhaU8p7Bz-ohtULLkGVrZrBSx9SorSPA/exec',
   // Optional fallback: published Google Sheet CSV URL for ?id= guest lookup without Apps Script.
   guestSheetCsvUrl: '',
   // Add real details before sharing. Empty accounts show an honest placeholder.
