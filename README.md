@@ -38,7 +38,10 @@ Agar **Ucapan & Doa** tampil langsung untuk semua tamu tanpa login, **Konfirmasi
 
 ## Deployment
 
-Folder `dist/` siap langsung di-deploy ke layanan static hosting mana pun tanpa credential terekspose:
+Website sudah aktif 24/7 di **Cloudflare Pages** dengan custom domain:
+- **https://invitation-aldi-izza.gragih.my.id/** (auto-deploy dari branch `main`, folder `dist/`)
+
+Folder `dist/` juga kompatibel langsung dengan static hosting lain tanpa credential terekspose:
 
 - **GitHub Pages**: Workflow otomatis tersedia di `.github/workflows/deploy.yml` (aktifkan Pages dengan sumber **GitHub Actions** di Settings → Pages).
 - **Vercel**: Konfigurasi `vercel.json` sudah mengarah ke `outputDirectory: "dist"`.

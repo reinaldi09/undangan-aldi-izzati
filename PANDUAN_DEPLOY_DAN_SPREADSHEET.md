@@ -23,20 +23,14 @@ Kode di `backend/google-apps-script.gs` sudah dioptimasi khusus untuk lonjakan t
 
 ---
 
-## 2A. Cara Publish di Cloudflare Pages (Direkomendasikan — 2 Menit)
+## 2A. Status Deploy Cloudflare Pages (SUDAH AKTIF)
 
-1. Buka **[https://dash.cloudflare.com](https://dash.cloudflare.com)** lalu login / daftar akun gratis.
-2. Di menu kiri, pilih **Workers & Pages** → klik **Create**.
-3. Pilih tab **Pages** → klik **Connect to Git**.
-4. Hubungkan akun GitHub Anda, lalu pilih repositori **`reinaldi09/undangan-aldi-izzati`**.
-5. Pada halaman konfigurasi build:
-   - **Project name**: `undangan-aldi-izzati` (URL akan menjadi `https://undangan-aldi-izzati.pages.dev`)
-   - **Production branch**: `main`
-   - **Framework preset**: `None`
-   - **Build command**: *(kosongkan)*
-   - **Build output directory**: `dist`
-6. Klik **Save and Deploy**. Dalam ~30 detik website langsung live!
-7. Setiap kali ada perubahan di GitHub (`git push`), Cloudflare Pages akan otomatis memperbarui website Anda.
+Website undangan sudah dideploy ke **Cloudflare Pages** (`invitation-aldi-izza`) terhubung langsung ke GitHub `reinaldi09/undangan-aldi-izzati` (branch `main`, output `dist`) dan tersambung ke custom domain:
+
+- **URL Utama (Custom Domain)**: **https://invitation-aldi-izza.gragih.my.id/**
+- **URL Cloudflare Pages**: `https://invitation-aldi-izza.pages.dev/`
+
+Setiap kali ada perubahan di GitHub (`git push` ke `main`), Cloudflare Pages otomatis mem-build ulang dan memperbarui `https://invitation-aldi-izza.gragih.my.id/` dalam ~20 detik — aktif 24/7 tanpa perlu menjalankan tunnel atau menyalakan laptop.
 
 ---
 
@@ -66,9 +60,8 @@ Panduan ini menghubungkan Spreadsheet **[Daftar Undangan Pernikahan](https://doc
 2. Di menu atas, klik **Extensions → Apps Script** (akan terbuka tab baru editor Apps Script).
 3. Hapus seluruh kode default (`function myFunction() {}`) yang ada di `Code.gs`.
 4. Buka file **`backend/google-apps-script.gs`** dari proyek ini, salin seluruh isinya, lalu tempel ke `Code.gs`.
-5. **Sesuaikan `BASE_URL`** di baris ke-20 sesuai URL publish Anda:
-   - Jika pakai Cloudflare Pages: `const BASE_URL = 'https://undangan-aldi-izzati.pages.dev/';`
-   - Jika pakai GitHub Pages: `const BASE_URL = 'https://reinaldi09.github.io/undangan-aldi-izzati/';`
+5. Pastikan `BASE_URL` di baris ke-20 sudah mengarah ke domain aktif Anda:
+   - `const BASE_URL = 'https://invitation-aldi-izza.gragih.my.id/';` *(sudah terisi otomatis)*
 6. Klik ikon **Save** (`Ctrl+S`).
 7. **Buat 3 Tab Otomatis**:
    - Pada dropdown fungsi di toolbar atas (di sebelah tombol *Debug*), pilih **`setupInvitationSheets`**.
@@ -108,7 +101,7 @@ di tempat
 Tanpa Mengurangi Rasa Hormat. Kami Bermaksud Mengundang Bapak/Ibu/Saudara/i, untuk menghadiri Acara Pernikahan Kami
 
 Info lebih lengkap klik link dibawah ini
-https://undangan-aldi-izzati.pages.dev/?to=[Nama%20Tamu]
+https://invitation-aldi-izza.gragih.my.id/?to=[Nama%20Tamu]
 
 Merupakan suatu kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan untuk hadir dan memberikan doa restu.
 وَ السَّلاَمُ عَلَيْكُمْ وَرَحْمَةُ اللهِ وَبَرَكَاتُهُ
@@ -126,7 +119,7 @@ Halo [Nama Tamu]! ✨
 Dengan penuh rasa syukur, kami ingin mengundangmu untuk hadir dan ikut merayakan hari bahagia pernikahan kami pada Sabtu, 23 Januari 2027 di Palembang.
 
 Detail acara, lokasi, dan konfirmasi kehadiran bisa dilihat di sini ya:
-https://undangan-aldi-izzati.pages.dev/?to=[Nama%20Tamu]
+https://invitation-aldi-izza.gragih.my.id/?to=[Nama%20Tamu]
 
 Doa restu dan kehadiranmu sangat berarti bagi kami. Sampai jumpa di hari bahagia nanti!
 

@@ -16,7 +16,7 @@
  * 6. Tempel URL tersebut ke `apiUrl` di `dist/config.js`, lalu commit & push.
  */
 
-const BASE_URL = 'https://reinaldi09.github.io/undangan-aldi-izzati/';
+const BASE_URL = 'https://invitation-aldi-izza.gragih.my.id/';
 const SHEET_GUESTS = 'Daftar Tamu';
 const SHEET_RSVP = 'Konfirmasi Kehadiran';
 const SHEET_WISHES = 'Ucapan';
