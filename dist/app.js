@@ -44,7 +44,7 @@ function setInstagram(selector, handle) {
   el.hidden = false;
   el.href = `https://www.instagram.com/${encodeURIComponent(clean)}/`;
   const span = el.querySelector('span');
-  if (span) span.textContent = `@${clean}`;
+  if (span) span.textContent = clean;
 }
 setInstagram('#groom-ig', c.groomInstagram);
 setInstagram('#bride-ig', c.brideInstagram);
@@ -138,7 +138,16 @@ if (storyContainer && Array.isArray(c.loveStory)) {
     card.append(header);
     for (const para of chapter.paragraphs || []) {
       const p = document.createElement('p');
-      p.textContent = para;
+      for (const part of String(para).split(/(\*[^*]+\*)/g)) {
+        if (!part) continue;
+        if (part.startsWith('*') && part.endsWith('*') && part.length > 2) {
+          const em = document.createElement('em');
+          em.textContent = part.slice(1, -1);
+          p.append(em);
+        } else {
+          p.append(document.createTextNode(part));
+        }
+      }
       card.append(p);
     }
     item.append(dot, card);

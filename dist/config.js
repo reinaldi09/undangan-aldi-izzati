@@ -6,8 +6,8 @@ window.WEDDING = {
   bride: 'Izzati Adha Pratitis, S.Kep., Ns., M.Kep.',
   groomInstagram: 'reinaldiakbaar',
   brideInstagram: 'zadhra16',
-  groomFamily: 'Putra pertama dari\nBapak Herpansi, S.Sos. (Alm.) & Ibu Wiwin Gustianti, S.E.',
-  brideFamily: 'Putri ketiga dari\nBapak Dr. Drs. Munawar, M.Si. (Alm.) & Ibu Prof. Dr. Elfita, M.Si.',
+  groomFamily: 'Putra pertama dari\nBapak Herpansi, S.Sos. (Alm.)\n& Ibu Wiwin Gustianti, S.E.',
+  brideFamily: 'Putri ketiga dari\nBapak Dr. Drs. Munawar, M.Si. (Alm.)\n& Ibu Prof. Dr. Elfita, M.Si.',
   groomAddress: 'Jl. Kelapa Hibrida II Blok VI. P’nas RT 042/009,\nKel. Talang Kelapa, Kec. Alang-Alang Lebar,\nKota Palembang, Provinsi Sumatera Selatan',
   brideAddress: 'Jl. Sarjana RT.007 LK.IV, Kel. Timbangan,\nKec. Indralaya Utara, Kab. Ogan Ilir,\nProvinsi Sumatera Selatan',
   date: '2027-01-23T08:00:00+07:00',
@@ -26,20 +26,20 @@ window.WEDDING = {
   musicUrl: 'assets/music.mp3',
   musicTitle: 'Wedding Nasheed — Muhammad Al Muqit',
   musicCredit: 'Wedding Nasheed — Muhammad Al Muqit (Credit: Laa)',
-  // Our Love Story chapters (verbatim from inv.galipat-story.com/aldi-izzati).
+  // Our Love Story chapters.
   loveStory: [
     {
       title: 'Awal Pertemuan',
       date: '2021',
       paragraphs: [
-        'Saat banyak mahasiswa sibuk menyiapkan proposal PKM, kami dipertemukan sebagai satu tim lintas jurusan. Aldi dari Teknik Elektro dan Izzati dari Keperawatan. Karena belum pernah bertemu langsung, seluruh diskusi dilakukan melalui Zoom pada malam hari. Tim kami memang belum berhasil memperoleh pendanaan, tetapi kami percaya tidak ada usaha yang benar-benar sia-sia. Setelah PKM berakhir, kami pun kembali sibuk dengan kehidupan masing-masing.',
+        'Saat banyak mahasiswa sibuk menyiapkan proposal PKM, kami dipertemukan sebagai satu tim lintas jurusan. Aldi dari Teknik Elektro dan Izzati dari Keperawatan. Karena belum pernah bertemu langsung, seluruh diskusi dilakukan melalui Zoom pada malam hari. Setelah PKM berakhir, kami pun kembali sibuk dengan kehidupan masing-masing.',
       ],
     },
     {
       title: 'Dipertemukan Kembali',
       date: 'Januari 2026',
       paragraphs: [
-        'Setelah lebih dari empat tahun tanpa kabar, kami kembali terlibat dalam proyek tesis Izzati tentang chatbot berbasis AI untuk keluarga pasien ICU. Percakapan yang awalnya hanya membahas progres tesis perlahan berubah menjadi cerita tentang kehidupan, mimpi, dan keinginan untuk saling mendukung.',
+        'Setelah lebih dari empat tahun tanpa kabar, kami kembali terlibat dalam proyek tesis Izzati. Percakapan yang awalnya hanya membahas progres tesis perlahan berubah menjadi cerita tentang kehidupan, mimpi, dan keinginan untuk saling *support* aktivitas masing-masing.',
       ],
     },
     {
@@ -53,7 +53,7 @@ window.WEDDING = {
       title: 'Memulai Perjalanan Bersama',
       date: 'Maret 2026',
       paragraphs: [
-        'Saat mudik bersama ke Palembang, Aldi memperkenalkan Izzati kepada ibu dan adiknya. Di tengah hangatnya suasana Lebaran, Aldi menyampaikan niatnya untuk menjalani hubungan ini dengan serius. Izzati menerima, dan sejak saat itu kami memilih untuk melangkah bersama.',
+        'Saat mudik bersama ke Palembang, Aldi memperkenalkan Izzati kepada keluarganya. Di tengah hangatnya suasana Lebaran, Aldi menyampaikan niatnya untuk menjalani hubungan ini dengan serius. Izzati menerima, dan sejak saat itu kami memilih untuk melangkah bersama.',
         'Mungkin, balasan terbaik dari usaha kami pada 2021 memang bukan datang dalam bentuk pendanaan. Balasan itu hadir beberapa tahun kemudian, dalam bentuk seseorang yang kembali, memilih untuk tinggal, dan bersedia menemani perjalanan ini seumur hidup.',
       ],
     },

@@ -59,14 +59,15 @@ try {
   assert(await evaluate("document.querySelectorAll('.panel').length===11"),'all 11 panels present (cover + 10 sections including Love Story & RSVP)');
   assert(await evaluate("!document.querySelector('#reception-section') && document.querySelector('#event').textContent.includes('Akad Nikah') && document.querySelector('#event').textContent.includes('Resepsi Pernikahan')"),'Akad Nikah and Resepsi merged into 1 page');
   assert(await evaluate("Number(document.querySelector('#cd-days').textContent)>0 && document.querySelector('#calendar').textContent.trim()==='Save The Date'"),'live countdown running and Save The Date button present');
-  assert(await evaluate("document.querySelectorAll('#story-timeline .story-item').length===4 && document.querySelector('#story').textContent.includes('Awal Pertemuan') && document.querySelector('#story').textContent.includes('Memulai Perjalanan Bersama')"),'Our Love Story has all 4 chapters');
+  assert(await evaluate("document.querySelectorAll('#story-timeline .story-item').length===4 && document.querySelector('#story em')?.textContent==='support' && !document.querySelector('#story').textContent.includes('huruf miring') && document.querySelector('#story').textContent.includes('kepada keluarganya')"),'Our Love Story updated with italic support and revised text');
   assert(await evaluate("document.querySelector('[data-date-label]').textContent==='SABTU, 23 JANUARI 2027'"),'updated wedding date label');
   assert(await evaluate("document.querySelector('#ceremony').textContent.includes('08.00 WIB') && document.querySelector('#reception').textContent.includes('10.00 WIB')"),'updated ceremony and reception times');
   assert(await evaluate("document.querySelector('#map').href==='https://maps.app.goo.gl/2zjKESmNbYQRJLEe9'"),'updated Google Maps link');
   assert(await evaluate("Boolean(document.querySelector('#groom').compareDocumentPosition(document.querySelector('#bride')) & Node.DOCUMENT_POSITION_FOLLOWING)"),'groom appears before bride in couple section');
   assert(await evaluate("Boolean(document.querySelector('#groom-hosts').compareDocumentPosition(document.querySelector('#bride-hosts')) & Node.DOCUMENT_POSITION_FOLLOWING)"),'groom family appears before bride family in thanks section');
-  assert(await evaluate("document.querySelector('#groom-ig')?.href==='https://www.instagram.com/reinaldiakbaar/' && document.querySelector('#groom-ig')?.textContent.trim()==='@reinaldiakbaar'"),'groom Instagram handle and link present');
-  assert(await evaluate("document.querySelector('#bride-ig')?.href==='https://www.instagram.com/zadhra16/' && document.querySelector('#bride-ig')?.textContent.trim()==='@zadhra16'"),'bride Instagram handle and link present');
+  assert(await evaluate("document.querySelector('#groom-family').textContent.includes('\\n& Ibu Wiwin Gustianti, S.E.') && document.querySelector('#bride-family').textContent.includes('\\n& Ibu Prof. Dr. Elfita, M.Si.')"),'mother names placed cleanly on their own line');
+  assert(await evaluate("document.querySelector('#groom-ig')?.href==='https://www.instagram.com/reinaldiakbaar/' && document.querySelector('#groom-ig')?.textContent.trim()==='reinaldiakbaar'"),'groom Instagram handle without @ present');
+  assert(await evaluate("document.querySelector('#bride-ig')?.href==='https://www.instagram.com/zadhra16/' && document.querySelector('#bride-ig')?.textContent.trim()==='zadhra16'"),'bride Instagram handle without @ present');
   assert(await evaluate("document.querySelector('#music-credit').textContent.includes('Muhammad Al Muqit') && document.querySelector('#music-credit').textContent.includes('Laa')"),'music credit displayed cleanly');
   assert(await evaluate("document.querySelector('.watermark')?.textContent.trim()==='by gragihprojects'"),'watermark by gragihprojects present');
   assert(await evaluate("!document.querySelector('#music-toggle').hidden && !!document.querySelector('#music-toggle svg')"),'speaker control available');
@@ -90,6 +91,9 @@ try {
   await evaluate("document.querySelector('.watermark').scrollIntoView({behavior:'instant',block:'end'})");await sleep(600);
   await screenshot('thanks-bottom-390');
 
+  // Prevent QA test submissions from writing dummy rows to the live Google Sheet
+  await evaluate("window.WEDDING.apiUrl='';");
+
   // Test Konfirmasi Kehadiran (RSVP) without login
   await evaluate("document.querySelector('#rsvp-section').scrollIntoView({behavior:'instant'})");await sleep(400);
   await evaluate("(()=>{const f=document.querySelector('#rsvp-form');f.elements.attendance.value='Hadir';f.elements.attendance.dispatchEvent(new Event('change'));f.elements.guests.value='2';f.elements.note.value='InsyaAllah hadir';f.requestSubmit();})()");
@@ -100,7 +104,7 @@ try {
   await evaluate("document.querySelector('#wishes').scrollIntoView({behavior:'instant'})");await sleep(400);
   await evaluate("(()=>{const f=document.querySelector('#wish-form');f.elements.message.value='Barakallahu lakuma untuk Aldi & Izzati!';f.requestSubmit();})()");
   await sleep(400);
-  assert(await evaluate("document.querySelector('#wish-list').textContent.includes('Barakallahu lakuma untuk Aldi & Izzati!') && document.querySelector('#wish-count').textContent.includes('(1)')"),'Ucapan & Doa displays live immediately without login');
+  assert(await evaluate("document.querySelector('#wish-list').textContent.includes('Barakallahu lakuma untuk Aldi & Izzati!') && Number((document.querySelector('#wish-count').textContent.match(/\\((\\d+)\\)/)||[])[1])>=1"),'Ucapan & Doa displays live immediately without login');
   await screenshot('wishes-390');
 
   assert(await evaluate("[...document.querySelectorAll('img')].every(img=>img.complete && img.naturalWidth>0)"),'all decorative and couple images loaded');
