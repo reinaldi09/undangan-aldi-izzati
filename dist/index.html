@@ -85,34 +85,49 @@
         <p id="bride-address" class="couple-address reveal preserve-lines"></p>
       </div>
     </section>
+    <section id="story" class="panel">
+      <div class="art" aria-hidden="true"></div>
+      <div class="content">
+        <p class="eyebrow reveal"><svg class="tanjak-svg tanjak-eyebrow" viewBox="0 0 120 92" aria-hidden="true"><use href="#tanjak-mark"/></svg> KISAH KAMI <svg class="tanjak-svg tanjak-eyebrow" viewBox="0 0 120 92" aria-hidden="true"><use href="#tanjak-mark"/></svg></p>
+        <h2 class="reveal">Our Love Story</h2>
+        <div id="story-timeline" class="story-timeline"></div>
+      </div>
+    </section>
     <section id="event" class="panel">
       <div class="art" aria-hidden="true"></div>
       <div class="content">
-        <p class="eyebrow reveal"><svg class="tanjak-svg tanjak-eyebrow" viewBox="0 0 120 92" aria-hidden="true"><use href="#tanjak-mark"/></svg> JANJI SUCI <svg class="tanjak-svg tanjak-eyebrow" viewBox="0 0 120 92" aria-hidden="true"><use href="#tanjak-mark"/></svg></p>
-        <h2 class="reveal">Akad Nikah</h2>
+        <p class="eyebrow reveal"><svg class="tanjak-svg tanjak-eyebrow" viewBox="0 0 120 92" aria-hidden="true"><use href="#tanjak-mark"/></svg> JANJI SUCI &amp; RESEPSI <svg class="tanjak-svg tanjak-eyebrow" viewBox="0 0 120 92" aria-hidden="true"><use href="#tanjak-mark"/></svg></p>
+        <h2 class="reveal">Rangkaian Acara</h2>
         <div class="event-scene reveal"><div class="event-card">
           <span class="card-flourish" aria-hidden="true"><svg class="tanjak-svg tanjak-card" viewBox="0 0 120 92"><use href="#tanjak-ornament"/></svg></span>
-          <p data-day></p><p class="event-date" data-short-date></p>
+          <p class="event-day-label" data-day></p>
+          <p class="event-date" data-short-date></p>
+          <p class="event-full-date" data-date-label></p>
+          <div class="event-sessions">
+            <div class="event-session">
+              <h3 class="session-title">Akad Nikah</h3>
+              <p class="session-time" id="ceremony"></p>
+            </div>
+            <div class="session-divider" aria-hidden="true"></div>
+            <div class="event-session">
+              <h3 class="session-title">Resepsi Pernikahan</h3>
+              <p class="session-time" id="reception"></p>
+            </div>
+          </div>
           <div class="rule" aria-hidden="true"><svg class="tanjak-svg tanjak-rule" viewBox="0 0 120 92"><use href="#tanjak-mark"/></svg></div>
-          <p id="ceremony"></p><h3 data-venue></h3><p data-address class="preserve-lines"></p>
+          <h3 data-venue></h3>
+          <p data-address class="preserve-lines"></p>
         </div></div>
         <div class="ceremony-art reveal" aria-hidden="true"><span class="person person-aldi"><img src="assets/groom-palembang.png" alt="" loading="lazy" width="331" height="1032"></span><span class="person person-izza"><img src="assets/bride-palembang.png" alt="" loading="lazy" width="419" height="1035"></span></div>
-        <button class="secondary reveal" id="calendar">＋ Simpan ke Kalender</button>
-      </div>
-    </section>
-    <section id="reception-section" class="panel">
-      <div class="art" aria-hidden="true"></div>
-      <div class="content">
-        <p class="eyebrow reveal"><svg class="tanjak-svg tanjak-eyebrow" viewBox="0 0 120 92" aria-hidden="true"><use href="#tanjak-mark"/></svg> MERAYAKAN CINTA <svg class="tanjak-svg tanjak-eyebrow" viewBox="0 0 120 92" aria-hidden="true"><use href="#tanjak-mark"/></svg></p>
-        <h2 class="reveal">Resepsi Pernikahan</h2>
-        <div class="event-scene reveal"><div class="event-card">
-          <span class="card-flourish" aria-hidden="true"><svg class="tanjak-svg tanjak-card" viewBox="0 0 120 92"><use href="#tanjak-ornament"/></svg></span>
-          <p data-day></p><p class="event-date" data-short-date></p>
-          <div class="rule" aria-hidden="true"><svg class="tanjak-svg tanjak-rule" viewBox="0 0 120 92"><use href="#tanjak-mark"/></svg></div>
-          <p id="reception"></p><h3 data-reception-venue></h3><p data-reception-address class="preserve-lines"></p>
-        </div></div>
-        <div class="ceremony-art reveal" aria-hidden="true"><span class="person person-aldi"><img src="assets/groom-palembang.png" alt="" loading="lazy" width="331" height="1032"></span><span class="person person-izza"><img src="assets/bride-palembang.png" alt="" loading="lazy" width="419" height="1035"></span></div>
-        <p class="small reveal">Kehadiran dan doa restu Anda<br>melengkapi kebahagiaan kami.</p>
+        <div class="countdown-block reveal">
+          <div class="countdown" id="countdown" aria-label="Hitung mundur menuju hari pernikahan">
+            <div class="cd-box"><span id="cd-days">0</span><small>Hari</small></div>
+            <div class="cd-box"><span id="cd-hours">0</span><small>Jam</small></div>
+            <div class="cd-box"><span id="cd-minutes">0</span><small>Menit</small></div>
+            <div class="cd-box"><span id="cd-seconds">0</span><small>Detik</small></div>
+          </div>
+          <button class="save-date-btn" id="calendar">Save The Date</button>
+        </div>
       </div>
     </section>
     <section id="location" class="panel">
@@ -125,19 +140,61 @@
         <a class="button reveal" id="map" target="_blank" rel="noopener">⌖ &nbsp; Petunjuk Lokasi</a>
       </div>
     </section>
+    <section id="rsvp-section" class="panel">
+      <div class="art" aria-hidden="true"></div>
+      <div class="content">
+        <p class="eyebrow reveal"><svg class="tanjak-svg tanjak-eyebrow" viewBox="0 0 120 92" aria-hidden="true"><use href="#tanjak-mark"/></svg> KONFIRMASI KEHADIRAN <svg class="tanjak-svg tanjak-eyebrow" viewBox="0 0 120 92" aria-hidden="true"><use href="#tanjak-mark"/></svg></p>
+        <h2 class="reveal">Konfirmasi Kedatangan</h2>
+        <p class="reveal">Mohon kesediaan Bapak/Ibu/Saudara/i untuk mengonfirmasi kehadiran guna membantu kami mempersiapkan acara dengan sebaik-baiknya.</p>
+        <form id="rsvp-form" class="form-card reveal">
+          <label>Nama Lengkap<input name="name" required maxlength="80" autocomplete="name" placeholder="Nama lengkap Anda"></label>
+          <label>Status Kehadiran<select name="attendance" required>
+            <option value="">Pilih status kehadiran</option>
+            <option value="Hadir">InsyaAllah Hadir</option>
+            <option value="Berhalangan Hadir">Mohon Maaf, Berhalangan Hadir</option>
+            <option value="Masih dalam Konfirmasi">Masih dalam Konfirmasi</option>
+          </select></label>
+          <div id="rsvp-attendance-fields">
+            <label>Acara yang Dihadiri<select name="session">
+              <option value="Keduanya (Akad & Resepsi)">Keduanya (Akad &amp; Resepsi)</option>
+              <option value="Akad Nikah">Akad Nikah (08.00 WIB)</option>
+              <option value="Resepsi Pernikahan">Resepsi Pernikahan (10.00 WIB)</option>
+            </select></label>
+            <label>Jumlah Tamu<select name="guests">
+              <option value="1">1 Orang</option>
+              <option value="2">2 Orang</option>
+              <option value="3">3 Orang</option>
+              <option value="4">4 Orang</option>
+              <option value="5+">Lebih dari 4 Orang</option>
+            </select></label>
+          </div>
+          <label>Nomor WhatsApp <span class="opt-label">(opsional)</span><input name="phone" type="tel" maxlength="25" autocomplete="tel" placeholder="08xxxxxxxxxx"></label>
+          <label>Catatan <span class="opt-label">(opsional)</span><input name="note" maxlength="200" placeholder="Misal: hadir bersama keluarga"></label>
+          <button type="submit" id="rsvp-submit">Kirim Konfirmasi Kehadiran</button>
+          <p id="rsvp-status" class="form-feedback" role="status"></p>
+        </form>
+        <div id="rsvp-summary" class="rsvp-summary reveal" hidden></div>
+      </div>
+    </section>
     <section id="wishes" class="panel">
       <div class="art" aria-hidden="true"></div>
       <div class="content">
-        <p class="eyebrow reveal"><svg class="tanjak-svg tanjak-eyebrow" viewBox="0 0 120 92" aria-hidden="true"><use href="#tanjak-mark"/></svg> DOA & UCAPAN <svg class="tanjak-svg tanjak-eyebrow" viewBox="0 0 120 92" aria-hidden="true"><use href="#tanjak-mark"/></svg></p><h2 class="reveal">Doa untuk Pengantin</h2>
-        <p class="reveal">Semoga Allah memberkahi perjalanan kami dan menyatukan kami dalam kebaikan.</p>
-        <p class="small reveal">Tulis ucapan dan konfirmasi kehadiran Anda.</p>
-        <form id="rsvp" class="reveal">
+        <p class="eyebrow reveal"><svg class="tanjak-svg tanjak-eyebrow" viewBox="0 0 120 92" aria-hidden="true"><use href="#tanjak-mark"/></svg> DOA &amp; UCAPAN <svg class="tanjak-svg tanjak-eyebrow" viewBox="0 0 120 92" aria-hidden="true"><use href="#tanjak-mark"/></svg></p>
+        <h2 class="reveal">Ucapan &amp; Doa</h2>
+        <p class="reveal">Semoga Allah memberkahi perjalanan kami dan menyatukan kami dalam kebaikan. Kirimkan ucapan dan doa terbaik Anda secara langsung tanpa perlu login.</p>
+        <form id="wish-form" class="form-card reveal">
           <label>Nama<input name="name" required maxlength="80" autocomplete="name" placeholder="Nama Anda"></label>
-          <label>Kehadiran<select name="attendance" required><option value="">Pilih kehadiran</option><option>Hadir</option><option>Belum dapat hadir</option><option>Masih dalam konfirmasi</option></select></label>
-          <label>Ucapan<textarea name="message" required maxlength="600" rows="3" placeholder="Doa dan ucapan untuk mempelai"></textarea></label>
-          <button type="submit">Simpan Ucapan</button><p class="small">Ucapan disimpan di perangkat ini.</p><p id="form-status" role="status"></p>
+          <label>Ucapan &amp; Doa<textarea name="message" required maxlength="600" rows="3" placeholder="Tulis doa dan ucapan untuk Aldi &amp; Izzati"></textarea></label>
+          <button type="submit" id="wish-submit">Kirim Ucapan &amp; Doa</button>
+          <p id="form-status" class="form-feedback" role="status"></p>
         </form>
-        <div id="wish-list"></div>
+        <div class="wish-board reveal">
+          <div class="wish-board-header">
+            <strong id="wish-count">Ucapan &amp; Doa</strong>
+            <button type="button" id="wish-refresh" class="wish-refresh" hidden aria-label="Muat ulang ucapan">↻ Muat Ulang</button>
+          </div>
+          <div id="wish-list" aria-live="polite"></div>
+        </div>
       </div>
     </section>
     <section id="gift" class="panel">
@@ -160,20 +217,15 @@
         <p class="reveal">Wassalamu'alaikum<br>Warahmatullahi Wabarakatuh</p>
         <div class="family-list reveal"><div><p class="eyebrow">KELUARGA MEMPELAI PRIA</p><p id="groom-hosts" class="preserve-lines"></p></div><span class="rule" aria-hidden="true"><svg class="tanjak-svg tanjak-rule" viewBox="0 0 120 92"><use href="#tanjak-mark"/></svg></span><div><p class="eyebrow">KELUARGA MEMPELAI WANITA</p><p id="bride-hosts" class="preserve-lines"></p></div></div>
         <h2 class="names reveal" data-names>Aldi <i>&</i> Izzati</h2>
+        <p class="music-credit reveal" id="music-credit"></p>
         <footer class="watermark reveal" aria-label="Dibuat oleh gragihprojects">
           <span>by gragihprojects</span>
         </footer>
       </div>
     </section>
   </div>
-  <aside id="music-dock" hidden aria-label="Pemutar musik undangan">
-    <div class="music-heading"><span id="music-title">Musik undangan</span><button id="music-close" type="button" aria-label="Tutup pemutar dan matikan musik">×</button></div>
-    <div id="youtube-player-slot"><div id="youtube-player"></div></div>
-    <p id="music-status" role="status"></p>
-    <a id="music-source" target="_blank" rel="noopener">Buka di YouTube ↗</a>
-  </aside>
-  <div class="floating-controls"><button id="motion-toggle" aria-label="Jeda animasi" aria-pressed="true" title="Jeda animasi">✧</button><button id="music-toggle" hidden aria-label="Nyalakan musik" aria-pressed="false" aria-controls="music-dock" title="Nyalakan musik"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 4 6 8H3v8h3l5 4Z"/><path class="speaker-waves" d="M15 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/><path class="speaker-off" d="m16 9 5 6m0-6-5 6"/></svg></button></div>
-  <audio id="music" loop preload="none"></audio>
+  <div class="floating-controls"><button id="motion-toggle" aria-label="Jeda animasi" aria-pressed="true" title="Jeda animasi">✧</button><button id="music-toggle" hidden aria-label="Nyalakan musik" aria-pressed="false" title="Nyalakan musik"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 4 6 8H3v8h3l5 4Z"/><path class="speaker-waves" d="M15 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/><path class="speaker-off" d="m16 9 5 6m0-6-5 6"/></svg></button></div>
+  <audio id="music" loop preload="metadata"></audio>
 </main>
 <script src="config.js"></script><script src="music.js"></script><script src="app.js"></script>
 </body>
