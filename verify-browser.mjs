@@ -45,7 +45,8 @@ try {
   assert(await evaluate("!/[❦✤]/.test(document.body.textContent)"),'no legacy ornamental symbols remain');
   assert(await evaluate("document.querySelectorAll('svg.tanjak-svg').length===25"),'all 25 Tanjak vector icons present');
   assert(await evaluate("document.querySelectorAll('nav,.desktop').length===0"),'no navigation bar or desktop panel');
-  assert(await evaluate("[...document.images].every(img=>!/(sinta|rama|gunungan|bl-1|br-1)/i.test(img.src))"),'no Javanese motifs displayed');
+  assert(await evaluate("[...document.images].every(img=>!/(sinta|rama|gunungan|bl-1|br-1|faceless)/i.test(img.src))"),'no Javanese or legacy character motifs displayed');
+  assert(await evaluate("document.querySelectorAll('img[src=\"assets/groom-palembang.png\"]').length===4 && document.querySelectorAll('img[src=\"assets/bride-palembang.png\"]').length===4"),'Palembang couple PNGs present in all 4 character sections');
   assert(await evaluate("document.querySelectorAll('img[src=\"assets/ampera.svg\"]').length>=10"),'Palembang icons present');
   await screenshot('cover-390');
   await evaluate("document.querySelector('#open').click()");await sleep(1100);
@@ -78,7 +79,8 @@ try {
   await screenshot('couple-bride-390');
   await evaluate("document.querySelector('.watermark').scrollIntoView({behavior:'instant',block:'end'})");await sleep(600);
   await screenshot('thanks-bottom-390');
-  assert(await evaluate("[...document.querySelectorAll('img')].every(img=>img.complete && img.naturalWidth>0)"),'all decorative images loaded');
+  assert(await evaluate("(()=>{const p=document.querySelector('#couple .content > p:nth-of-type(3)');const tl=document.querySelector('#couple .tl-leaf');const tr=document.querySelector('#couple .tr-leaf');const pr=p.getBoundingClientRect(),lr=tl.getBoundingClientRect(),rr=tr.getBoundingClientRect();return pr.left>=lr.right-4 && pr.right<=rr.left+4;})()"),'couple intro text clears side rose florals');
+  assert(await evaluate("[...document.querySelectorAll('img')].every(img=>img.complete && img.naturalWidth>0)"),'all decorative and couple images loaded');
   assert(await evaluate("[...document.querySelectorAll('#invitation svg.tanjak-svg')].every(svg=>{const r=svg.getBoundingClientRect();return r.width>0 && r.height>0;})"),'all invitation Tanjak vector SVGs render with positive bounds');
   await evaluate("document.querySelector('#gift-toggle').click()");
   assert(await evaluate("!document.querySelector('#gift-details').hidden && document.querySelector('#bank-list').textContent.includes('akan ditambahkan')"),'gift section expands with unconfigured account notice');
