@@ -50,7 +50,9 @@ try {
   assert(await evaluate("document.querySelectorAll('nav,.desktop,#music-dock,#youtube-player').length===0"),'no nav bar or YouTube dock present');
   assert(await evaluate("document.querySelector('#music').getAttribute('src')==='assets/music.mp3'"),'embedded local MP3 configured on audio element');
   assert(await evaluate("[...document.images].every(img=>!/(sinta|rama|gunungan|bl-1|br-1|faceless)/i.test(img.src))"),'no Javanese or legacy character motifs displayed');
-  assert(await evaluate("document.querySelectorAll('img[src=\"assets/groom-palembang.png\"]').length===3 && document.querySelectorAll('img[src=\"assets/bride-palembang.png\"]').length===3"),'Palembang couple PNGs present across Home, Couple, and merged Event');
+  assert(await evaluate("document.querySelectorAll('img[src=\"assets/groom-palembang.png\"]').length===3 && document.querySelectorAll('img[src=\"assets/bride-palembang.png\"]').length===3"),'Palembang faceless couple PNGs present across Home, Couple, and merged Event');
+  assert(await evaluate("document.querySelectorAll('img[src=\"assets/ampera-palembang.png\"]').length>=14"),'architectural Palembang Ampera Bridge PNG present across all panels');
+  assert(await evaluate("parseFloat(getComputedStyle(document.querySelector('#location .eyebrow')).fontSize)>=13.5"),'section eyebrow headings enlarged to >=13.5px');
   await screenshot('cover-390');
   await evaluate("document.querySelector('#open').click()");await sleep(1100);
   assert(await evaluate("document.querySelector('#cover').hidden && !document.querySelector('#invitation').hidden"),'open invitation');
@@ -77,8 +79,10 @@ try {
   for(const id of ['couple','story','event','location','rsvp-section','wishes','gift','thanks']){
     await evaluate(`document.querySelector('#${id}').scrollIntoView({behavior:'instant'})`);await sleep(1000);
     assert(await evaluate(`document.querySelector('#${id}').classList.contains('is-visible')`),`scroll reaches ${id}`);
-    if(['story','event','rsvp-section','wishes'].includes(id))await screenshot(id+'-390');
+    if(['couple','story','event','location'].includes(id))await screenshot(id+'-390');
   }
+  await evaluate("document.querySelector('#bride').scrollIntoView({behavior:'instant',block:'center'})");await sleep(600);
+  await screenshot('couple-bride-390');
   await evaluate("document.querySelector('#countdown').scrollIntoView({behavior:'instant',block:'end'})");await sleep(600);
   await screenshot('event-countdown-390');
   await evaluate("document.querySelector('.watermark').scrollIntoView({behavior:'instant',block:'end'})");await sleep(600);

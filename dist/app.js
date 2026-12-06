@@ -157,7 +157,7 @@ all('.art').forEach((el, index) => {
     const img = document.createElement('img'); img.src = `assets/${file}.webp`; img.alt = ''; img.decoding = 'async';
     if (index > 0) img.loading = 'lazy'; layer.append(img); el.append(layer);
   }
-  const bridge = document.createElement('img'); bridge.src = 'assets/ampera.svg'; bridge.alt = ''; bridge.className = 'ampera-footer'; bridge.loading = index ? 'lazy' : 'eager'; el.append(bridge);
+  const bridge = document.createElement('img'); bridge.src = 'assets/ampera-palembang.png'; bridge.alt = ''; bridge.className = 'ampera-footer'; bridge.loading = index ? 'lazy' : 'eager'; el.append(bridge);
   const border = document.createElement('span'); border.className = 'songket-border'; el.append(border);
   for (let i = 0; i < 9; i++) {
     const spark = document.createElement('span'); spark.className = 'spark';
