@@ -36,6 +36,19 @@ setText('[data-venue]', c.venue);
 setText('[data-address]', c.address);
 $('#map').href = c.mapUrl;
 
+function setInstagram(selector, handle) {
+  const el = $(selector);
+  if (!el) return;
+  const clean = String(handle || '').replace(/^@+/, '').trim();
+  if (!clean) { el.hidden = true; return; }
+  el.hidden = false;
+  el.href = `https://www.instagram.com/${encodeURIComponent(clean)}/`;
+  const span = el.querySelector('span');
+  if (span) span.textContent = `@${clean}`;
+}
+setInstagram('#groom-ig', c.groomInstagram);
+setInstagram('#bride-ig', c.brideInstagram);
+
 // Populate guest name automatically from URL (?to=Nama%20Tamu) or spreadsheet lookup (?id=001 / ?guest=001).
 function applyGuestName(name) {
   const clean = String(name || '').trim();
@@ -151,11 +164,20 @@ setInterval(updateCountdown, 1000);
 
 // Red floral layers frame Palembang's Ampera icon and a songket-inspired border.
 all('.art').forEach((el, index) => {
-  const layers = [['tl', 'tl'], ['tr', 'tr'], ['tl-2', 'tl-leaf sway'], ['tr-2', 'tr-leaf sway right'], ['bl-3', 'bl-front sway'], ['br-3', 'br-front sway right'], ['bl-2', 'bl'], ['br-2', 'br']];
+  const layers = [
+    ['tl', 'tl canopy-sway'], ['tr', 'tr canopy-sway right'],
+    ['tl-2', 'tl-leaf sway'], ['tr-2', 'tr-leaf sway right'],
+    ['bl-3', 'bl-front sway'], ['br-3', 'br-front sway right'],
+    ['bl-2', 'bl base-sway'], ['br-2', 'br base-sway right'],
+  ];
   for (const [file, classes] of layers) {
     const layer = document.createElement('div'); layer.className = `art-layer ${classes}`;
+    const bloom = document.createElement('div'); bloom.className = 'art-bloom';
     const img = document.createElement('img'); img.src = `assets/${file}.webp`; img.alt = ''; img.decoding = 'async';
-    if (index > 0) img.loading = 'lazy'; layer.append(img); el.append(layer);
+    if (index > 0) img.loading = 'lazy';
+    bloom.append(img);
+    layer.append(bloom);
+    el.append(layer);
   }
   const bridge = document.createElement('img'); bridge.src = 'assets/ampera-palembang.png'; bridge.alt = ''; bridge.className = 'ampera-footer'; bridge.loading = index ? 'lazy' : 'eager'; el.append(bridge);
   const border = document.createElement('span'); border.className = 'songket-border'; el.append(border);

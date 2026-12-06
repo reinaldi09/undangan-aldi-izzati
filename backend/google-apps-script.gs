@@ -1,31 +1,32 @@
 /**
  * Google Apps Script Web App — Undangan Pernikahan Aldi & Izzati
+ * Dioptimasi untuk 300+ tamu bersamaan menggunakan CacheService (cache baca 30 detik)
+ * dan LockService (antrean tulis aman untuk RSVP & Ucapan).
  *
  * Cara pasang (2 menit) di Spreadsheet "Daftar Undangan Pernikahan" Anda:
  * 1. Buka Spreadsheet Anda → menu Extensions → Apps Script.
- * 2. Hapus kode default, tempel seluruh isi file ini, lalu klik Save.
- * 3. Ubah BASE_URL di bawah ke URL undangan Anda (GitHub Pages / Vercel / Netlify).
+ * 2. Hapus kode default, tempel seluruh isi file ini, lalu klik Save (Ctrl+S).
+ * 3. Ubah BASE_URL di bawah ke URL website undangan Anda (Cloudflare Pages / GitHub Pages).
  * 4. Pilih fungsi `setupInvitationSheets` di toolbar atas → klik Run sekali untuk membuat tab
- *    `Daftar Tamu`, `Konfirmasi Kehadiran`, dan `Ucapan` beserta rumus link otomatisnya.
+ *    `Daftar Tamu`, `Konfirmasi Kehadiran`, dan `Ucapan` beserta rumus WA Blast otomatisnya.
  * 5. Klik Deploy → New deployment → Type: Web app
  *    - Execute as: Me
  *    - Who has access: Anyone
  *    Klik Deploy → salin Web App URL (https://script.google.com/macros/s/.../exec).
  * 6. Tempel URL tersebut ke `apiUrl` di `dist/config.js`, lalu commit & push.
- *
- * Tamu dapat langsung melihat ucapan, mengirim ucapan, konfirmasi kehadiran, dan membuka nama
- * undangan otomatis TANPA LOGIN. Tidak ada API key atau password yang terekspose di frontend.
  */
 
 const BASE_URL = 'https://reinaldi09.github.io/undangan-aldi-izzati/';
 const SHEET_GUESTS = 'Daftar Tamu';
 const SHEET_RSVP = 'Konfirmasi Kehadiran';
 const SHEET_WISHES = 'Ucapan';
+const WISHES_CACHE_KEY = 'wishes_json_v1';
+const WISHES_CACHE_TTL_SEC = 30;
 
 function setupInvitationSheets() {
   const ss = SpreadsheetApp.getActiveSpreadsheet();
 
-  // 1. Tab Daftar Tamu (nama otomatis + rumus link undangan & WhatsApp)
+  // 1. Tab Daftar Tamu (nama otomatis + rumus link undangan & WA Blast sesuai template)
   let guestSheet = ss.getSheetByName(SHEET_GUESTS);
   if (!guestSheet) {
     guestSheet = ss.insertSheet(SHEET_GUESTS);
@@ -42,14 +43,22 @@ function setupInvitationSheets() {
     ]);
     guestSheet.appendRow(['001', 'Bapak/Ibu Contoh Tamu', '6281234567890', '', '', '', '']);
   }
-  // Isi rumus otomatis untuk baris 2 sampai 200
-  const maxRows = 200;
+
+  const maxRows = 300;
   const formulas = [];
   for (let row = 2; row <= maxRows; row++) {
+    const waFormula =
+      `=IF(B${row}="","","Kepada Yth."&CHAR(10)&"Bapak/Ibu/Saudara/i"&CHAR(10)&B${row}&CHAR(10)&"di tempat"&CHAR(10)&CHAR(10)&` +
+      `"السَّلاَمُ عَلَيْكُمْ وَرَحْمَةُ اللهِ وَبَرَكَاتُهُ"&CHAR(10)&` +
+      `"Tanpa Mengurangi Rasa Hormat. Kami Bermaksud Mengundang Bapak/Ibu/Saudara/i, untuk menghadiri Acara Pernikahan Kami"&CHAR(10)&CHAR(10)&` +
+      `"Info lebih lengkap klik link dibawah ini"&CHAR(10)&D${row}&CHAR(10)&CHAR(10)&` +
+      `"Merupakan suatu kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan untuk hadir dan memberikan doa restu."&CHAR(10)&` +
+      `"وَ السَّلاَمُ عَلَيْكُمْ وَرَحْمَةُ اللهِ وَبَرَكَاتُهُ"&CHAR(10)&CHAR(10)&` +
+      `"Kami yang berbahagia"&CHAR(10)&"Aldi dan Izzati")`;
     formulas.push([
       `=IF(B${row}="","","${BASE_URL}?to="&ENCODEURL(B${row}))`,
       `=IF(A${row}="","","${BASE_URL}?id="&ENCODEURL(A${row}))`,
-      `=IF(B${row}="","","Assalamu'alaikum Wr. Wb. Yth. "&B${row}&", tanpa mengurangi rasa hormat kami mengundang Bapak/Ibu/Saudara/i untuk hadir di pernikahan Aldi & Izzati pada Sabtu, 23 Januari 2027. Info lengkap: "&D${row})`,
+      waFormula,
       `=IF(OR(C${row}="",F${row}=""),"","https://wa.me/"&REGEXREPLACE(TO_TEXT(C${row}),"[^0-9]","")&"?text="&ENCODEURL(F${row}))`,
     ]);
   }
@@ -87,7 +96,6 @@ function setupInvitationSheets() {
 
 function sanitizeCell(value, maxLen) {
   let text = String(value == null ? '' : value).trim().slice(0, maxLen || 300);
-  // Cegah spreadsheet formula injection
   if (/^[=+\-@\t\r]/.test(text)) {
     text = "'" + text;
   }
@@ -95,8 +103,9 @@ function sanitizeCell(value, maxLen) {
 }
 
 function jsonOut(payload) {
+  const str = typeof payload === 'string' ? payload : JSON.stringify(payload);
   return ContentService
-    .createTextOutput(JSON.stringify(payload))
+    .createTextOutput(str)
     .setMimeType(ContentService.MimeType.JSON);
 }
 
@@ -115,6 +124,11 @@ function doGet(e) {
   const action = (e && e.parameter && e.parameter.action) || 'wishes';
 
   if (action === 'wishes') {
+    const cache = CacheService.getScriptCache();
+    const cached = cache.get(WISHES_CACHE_KEY);
+    if (cached) {
+      return jsonOut(cached);
+    }
     const sheet = getOrCreateSheet(SHEET_WISHES, ['Timestamp', 'Nama', 'Ucapan & Doa']);
     const values = sheet.getDataRange().getValues();
     const wishes = [];
@@ -126,12 +140,19 @@ function doGet(e) {
       const ts = row[0] instanceof Date ? row[0].toISOString() : String(row[0] || '');
       wishes.push({ timestamp: ts, name: name, message: message });
     }
-    return jsonOut({ ok: true, wishes: wishes });
+    const body = JSON.stringify({ ok: true, wishes: wishes });
+    try { cache.put(WISHES_CACHE_KEY, body, WISHES_CACHE_TTL_SEC); } catch (err) {}
+    return jsonOut(body);
   }
 
   if (action === 'guest') {
     const id = String((e && e.parameter && e.parameter.id) || '').trim().toLowerCase();
     if (!id) return jsonOut({ ok: false, error: 'Missing id' });
+    const cache = CacheService.getScriptCache();
+    const cacheKey = 'guest_' + id.slice(0, 60);
+    const cachedGuest = cache.get(cacheKey);
+    if (cachedGuest) return jsonOut(cachedGuest);
+
     const ss = SpreadsheetApp.getActiveSpreadsheet();
     const sheet = ss.getSheetByName(SHEET_GUESTS) || ss.getSheets()[0];
     const values = sheet.getDataRange().getValues();
@@ -144,7 +165,9 @@ function doGet(e) {
     for (let i = 1; i < values.length; i++) {
       const rowCode = String(values[i][codeCol] || '').trim().toLowerCase();
       if (rowCode === id) {
-        return jsonOut({ ok: true, id: rowCode, name: String(values[i][nameCol] || '').trim() });
+        const body = JSON.stringify({ ok: true, id: rowCode, name: String(values[i][nameCol] || '').trim() });
+        try { cache.put(cacheKey, body, 300); } catch (err) {}
+        return jsonOut(body);
       }
     }
     return jsonOut({ ok: false, error: 'Guest not found' });
@@ -169,7 +192,9 @@ function doGet(e) {
 }
 
 function doPost(e) {
+  const lock = LockService.getScriptLock();
   try {
+    lock.waitLock(10000);
     const raw = (e && e.postData && e.postData.contents) ? e.postData.contents : '{}';
     const data = JSON.parse(raw);
     const type = String(data.type || 'wish').toLowerCase();
@@ -195,6 +220,7 @@ function doPost(e) {
     if (!name || !message) return jsonOut({ ok: false, error: 'Nama dan ucapan wajib diisi' });
     const sheet = getOrCreateSheet(SHEET_WISHES, ['Timestamp', 'Nama', 'Ucapan & Doa']);
     sheet.appendRow([now, name, message]);
+    try { CacheService.getScriptCache().remove(WISHES_CACHE_KEY); } catch (err) {}
     return jsonOut({
       ok: true,
       type: 'wish',
@@ -202,5 +228,7 @@ function doPost(e) {
     });
   } catch (err) {
     return jsonOut({ ok: false, error: String(err) });
+  } finally {
+    try { lock.releaseLock(); } catch (err) {}
   }
 }

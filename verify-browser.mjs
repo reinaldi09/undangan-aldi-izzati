@@ -65,6 +65,8 @@ try {
   assert(await evaluate("document.querySelector('#map').href==='https://maps.app.goo.gl/2zjKESmNbYQRJLEe9'"),'updated Google Maps link');
   assert(await evaluate("Boolean(document.querySelector('#groom').compareDocumentPosition(document.querySelector('#bride')) & Node.DOCUMENT_POSITION_FOLLOWING)"),'groom appears before bride in couple section');
   assert(await evaluate("Boolean(document.querySelector('#groom-hosts').compareDocumentPosition(document.querySelector('#bride-hosts')) & Node.DOCUMENT_POSITION_FOLLOWING)"),'groom family appears before bride family in thanks section');
+  assert(await evaluate("document.querySelector('#groom-ig')?.href==='https://www.instagram.com/reinaldiakbaar/' && document.querySelector('#groom-ig')?.textContent.trim()==='@reinaldiakbaar'"),'groom Instagram handle and link present');
+  assert(await evaluate("document.querySelector('#bride-ig')?.href==='https://www.instagram.com/zadhra16/' && document.querySelector('#bride-ig')?.textContent.trim()==='@zadhra16'"),'bride Instagram handle and link present');
   assert(await evaluate("document.querySelector('#music-credit').textContent.includes('Muhammad Al Muqit') && document.querySelector('#music-credit').textContent.includes('Laa')"),'music credit displayed cleanly');
   assert(await evaluate("document.querySelector('.watermark')?.textContent.trim()==='by gragihprojects'"),'watermark by gragihprojects present');
   assert(await evaluate("!document.querySelector('#music-toggle').hidden && !!document.querySelector('#music-toggle svg')"),'speaker control available');
@@ -106,11 +108,11 @@ try {
   await evaluate("document.querySelector('#gift-toggle').click()");
   assert(await evaluate("!document.querySelector('#gift-details').hidden && document.querySelector('#bank-list').textContent.includes('akan ditambahkan')"),'gift section expands with unconfigured account notice');
   await evaluate("document.querySelector('#event').scrollIntoView({behavior:'instant'})");await sleep(200);
-  assert(await evaluate("getComputedStyle(document.querySelector('#event .person')).animationPlayState==='running'"),'visible characters animate');
+  assert(await evaluate("getComputedStyle(document.querySelector('#event .person')).animationPlayState==='running' && getComputedStyle(document.querySelector('#event .tl img')).animationPlayState==='running'"),'visible characters and red florals animate');
   await evaluate("document.querySelector('#motion-toggle').click()");
-  assert(await evaluate("getComputedStyle(document.querySelector('#event .person')).animationPlayState==='paused'"),'motion control pauses animation');
+  assert(await evaluate("getComputedStyle(document.querySelector('#event .person')).animationPlayState==='paused' && getComputedStyle(document.querySelector('#event .tl img')).animationPlayState==='paused'"),'motion control pauses character and floral animation');
   await call('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'reduce'}]});await sleep(100);
-  assert(await evaluate("getComputedStyle(document.querySelector('#event .person')).animationName==='none'"),'device reduced-motion preference');
+  assert(await evaluate("getComputedStyle(document.querySelector('#event .person')).animationName==='none' && getComputedStyle(document.querySelector('#event .tl img')).animationName==='none'"),'device reduced-motion preference disables character and floral animation');
   assert(errors.length===0,'no JavaScript runtime errors');
   console.log('Screenshots: '+output);
 }finally{ws?.close();chrome.kill();server.close();}

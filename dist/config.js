@@ -4,6 +4,8 @@ window.WEDDING = {
   brideShort: 'Izzati',
   groom: 'Ahmad Reinaldi Akbar, S.T.',
   bride: 'Izzati Adha Pratitis, S.Kep., Ns., M.Kep.',
+  groomInstagram: 'reinaldiakbaar',
+  brideInstagram: 'zadhra16',
   groomFamily: 'Putra pertama dari\nBapak Herpansi, S.Sos. (Alm.) & Ibu Wiwin Gustianti, S.E.',
   brideFamily: 'Putri ketiga dari\nBapak Dr. Drs. Munawar, M.Si. (Alm.) & Ibu Prof. Dr. Elfita, M.Si.',
   groomAddress: 'Jl. Kelapa Hibrida II Blok VI. P’nas RT 042/009,\nKel. Talang Kelapa, Kec. Alang-Alang Lebar,\nKota Palembang, Provinsi Sumatera Selatan',
